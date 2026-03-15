@@ -1,0 +1,240 @@
+.cool-loader-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: fadeOutLoader 0.6s ease-in-out forwards;
+  animation-delay: 3.5s;
+  overflow: hidden;
+}
+
+@keyframes fadeOutLoader {
+  from {
+    opacity: 1;
+    visibility: visible;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* CSS Variables setup */
+:root {
+  --d: 2.5em;
+  --g: calc(0.1 * var(--d));
+  --b: calc(0.5 * var(--d));
+  --r: calc(0.5 * (var(--d) + var(--b)) + var(--g));
+  --p: 25%;
+  --k: 0.35;
+  --t: 1.5s;
+  --f: 0.25;
+}
+
+@property --k0 {
+  syntax: '<number>';
+  initial-value: 0;
+  inherits: true;
+}
+
+@property --k1 {
+  syntax: '<number>';
+  initial-value: 0;
+  inherits: true;
+}
+
+@property --ang {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@property --x {
+  syntax: '<percentage>';
+  initial-value: 0%;
+  inherits: false;
+}
+
+@property --y {
+  syntax: '<percentage>';
+  initial-value: 0%;
+  inherits: false;
+}
+
+.load {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin-bottom: 2rem;
+}
+
+.load::after {
+  content: '';
+  position: absolute;
+  width: calc(8 * var(--r));
+  height: calc(8 * var(--r));
+  padding: calc(4 * var(--r));
+  background: repeating-conic-gradient(
+    from var(--ang) at var(--x) var(--y),
+    #00fffc 0deg,
+    #fc00ff 120deg,
+    #fffc00 240deg,
+    #00fffc 360deg
+  );
+  mix-blend-mode: multiply;
+  border-radius: 50%;
+  animation: ang 6s linear infinite, x 6s cubic-bezier(0.75, 0.25, 0.75, 0.25) infinite, y 6s cubic-bezier(0.25, 0.75, 0.25, 0.75) infinite;
+  pointer-events: none;
+  filter: blur(2px);
+}
+
+@keyframes ang {
+  to {
+    --ang: 360deg;
+  }
+}
+
+@keyframes x {
+  50% {
+    --x: 100%;
+  }
+}
+
+@keyframes y {
+  50% {
+    --y: 100%;
+  }
+}
+
+.a2d {
+  position: relative;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 0 var(--g) rgba(0, 255, 252, 0.8)) blur(1px);
+  animation: r 3s linear infinite;
+  z-index: 1;
+}
+
+@keyframes r {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.circle {
+  --not-i: calc(1 - var(--i));
+  --sgn-i: calc(2 * var(--i) - 1);
+  
+  position: absolute;
+  width: var(--d);
+  height: var(--d);
+  margin-top: calc(var(--sgn-i) * 2 * var(--r));
+  border: solid var(--b) transparent;
+  padding: var(--g);
+  border-radius: 50%;
+  
+  transform: rotate(calc(var(--not-i) * 0.5turn)) scaleX(var(--sgn-i));
+  
+  background: 
+    linear-gradient(currentColor, currentColor) content-box,
+    conic-gradient(
+      transparent calc(var(--k0, 0) * 100%),
+      currentColor 0% calc(var(--k1, 0) * 100%),
+      transparent 0%
+    ) border-box;
+  
+  -webkit-mask-image: 
+    linear-gradient(currentColor, currentColor) content-box,
+    linear-gradient(currentColor, currentColor) padding-box,
+    linear-gradient(currentColor, currentColor);
+  -webkit-mask-composite: destination-out;
+  mask-image: 
+    linear-gradient(currentColor, currentColor) content-box,
+    linear-gradient(currentColor, currentColor) padding-box,
+    linear-gradient(currentColor, currentColor);
+  mask-composite: exclude;
+  
+  color: #00fffc;
+  animation: k0 1.5s linear calc(var(--not-i) * -0.75s) infinite, 
+             k1 1.5s linear calc(var(--not-i) * -0.75s) infinite;
+}
+
+.circle::before,
+.circle::after {
+  content: '';
+  position: absolute;
+  width: var(--b);
+  height: var(--b);
+  background: currentColor;
+  border-radius: 50%;
+  transform: rotate(calc(var(--k, var(--k0, 0)) * 360deg)) translateY(calc(-1 * var(--r)));
+  opacity: calc(1000 * (var(--k1, 0) - var(--k0, 0)));
+}
+
+.circle::after {
+  --k: var(--k1, 0.35);
+}
+
+@keyframes k0 {
+  0%, 25% {
+    --k0: 0;
+  }
+  50% {
+    --k0: 0.65;
+  }
+  75%, 100% {
+    --k0: 1;
+  }
+}
+
+@keyframes k1 {
+  0% {
+    --k1: 0;
+  }
+  25% {
+    --k1: 0.35;
+  }
+  50%, 100% {
+    --k1: 1;
+  }
+}
+
+.loader-text {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  animation: textGlow 1.5s ease-in-out infinite;
+  margin: 0;
+  text-shadow: 0 0 10px rgba(0, 255, 252, 0.5);
+}
+
+@keyframes textGlow {
+  0%, 100% {
+    opacity: 0.7;
+    text-shadow: 0 0 10px rgba(0, 255, 252, 0.5);
+  }
+  50% {
+    opacity: 1;
+    text-shadow: 0 0 20px rgba(0, 255, 252, 0.8), 0 0 30px rgba(252, 0, 255, 0.5);
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --d: 2em;
+  }
+
+  .loader-text {
+    font-size: 1.2rem;
+  }
+}
