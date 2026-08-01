@@ -1,29 +1,130 @@
+/* ==========================================================================
+   DESIGN TOKENS — "Editorial Spec Sheet"
+   Two themes: PAPER (default, warm bone + ink) and INK (dark, carbon + ember).
+   Everything downstream reads these variables. Never hardcode a colour.
+   ========================================================================== */
+
+:root,
+[data-theme="paper"] {
+  /* --- Surfaces --------------------------------------------------------- */
+  --paper: #f2eee6; /* page background — warm bone */
+  --paper-2: #ece7dd; /* recessed band */
+  --paper-3: #fbf9f5; /* raised card */
+  --paper-solid: #ffffff;
+
+  /* --- Ink -------------------------------------------------------------- */
+  --ink: #141110; /* headings, primary text */
+  --ink-2: #4a433d; /* body copy */
+  --ink-3: #706659; /* meta, captions — 4.8:1 on --paper */
+  --ink-4: #9a9186; /* decorative only (separators, tick marks) */
+
+  /* --- Rules & lines ---------------------------------------------------- */
+  --rule: rgba(20, 17, 16, 0.14);
+  --rule-strong: rgba(20, 17, 16, 0.28);
+  --rule-faint: rgba(20, 17, 16, 0.07);
+
+  /* --- Accent ----------------------------------------------------------- */
+  --accent: #c73508; /* vermillion — 4.6:1 on --paper */
+  --accent-ink: #ffffff; /* text on accent */
+  --accent-soft: rgba(199, 53, 8, 0.1);
+  --accent-line: rgba(199, 53, 8, 0.4);
+  --accent-2: #1f6f5c; /* pine — secondary highlight */
+
+  /* --- Signals ---------------------------------------------------------- */
+  --live: #1f8a4c;
+
+  /* --- Shadows (hard, print-like, never soft blur) ---------------------- */
+  --shadow-hard: 6px 6px 0 var(--ink);
+  --shadow-hard-accent: 6px 6px 0 var(--accent);
+  --shadow-lift: 0 18px 40px -24px rgba(20, 17, 16, 0.45);
+
+  --grain-opacity: 0.4;
+  --selection-bg: var(--ink);
+  --selection-fg: var(--paper);
+
+  /* Portrait: warm the studio backdrop's cool grey so it sits on bone paper */
+  --portrait-filter: grayscale(1) contrast(1.05) sepia(0.18) brightness(1.02);
+  --portrait-filter-hover: grayscale(0) contrast(1) sepia(0) brightness(1);
+
+  color-scheme: light;
+}
+
+[data-theme="ink"] {
+  --paper: #100f0e;
+  --paper-2: #0a0908;
+  --paper-3: #1a1817;
+  --paper-solid: #000000;
+
+  --ink: #f4f0e8;
+  --ink-2: #b8b0a5;
+  --ink-3: #857d73;
+  --ink-4: #55504a;
+
+  --rule: rgba(244, 240, 232, 0.16);
+  --rule-strong: rgba(244, 240, 232, 0.34);
+  --rule-faint: rgba(244, 240, 232, 0.07);
+
+  --accent: #ff5a2b;
+  --accent-ink: #100f0e;
+  --accent-soft: rgba(255, 90, 43, 0.14);
+  --accent-line: rgba(255, 90, 43, 0.45);
+  --accent-2: #35b18e;
+
+  --live: #3ecf7a;
+
+  --shadow-hard: 6px 6px 0 var(--ink);
+  --shadow-hard-accent: 6px 6px 0 var(--accent);
+  --shadow-lift: 0 18px 40px -24px rgba(0, 0, 0, 0.9);
+
+  --grain-opacity: 0.22;
+  --selection-bg: var(--accent);
+  --selection-fg: var(--accent-ink);
+
+  /* On carbon, the light backdrop would glare — pull it down instead */
+  --portrait-filter: grayscale(1) contrast(1.12) brightness(0.78);
+  --portrait-filter-hover: grayscale(0) contrast(1.02) brightness(0.94);
+
+  color-scheme: dark;
+}
+
 :root {
-  /* Backgrounds */
-  --color-bg-primary: #050d1a;      /* Deep Navy */
-  --color-bg-secondary: #0a1628;    /* Navy Slate */
-  --color-bg-alt: #0f1f35;          /* Darker Slate */
-  --color-bg-card: #0d1b30;         /* Card Navy */
-  --color-bg-card-hover: #122038;   /* Card Hover */
+  /* --- Type ------------------------------------------------------------- */
+  --font-display: "Bricolage Grotesque", "Arial Narrow", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
 
-  /* Text */
-  --color-text-primary: #e2f0ff;    /* Cool White */
-  --color-text-secondary: #7a9bbf;  /* Steel Blue-Gray */
-  --color-text-muted: #4d6f8a;      /* Muted Blue */
+  /* Fluid scale */
+  --step--2: clamp(0.68rem, 0.65rem + 0.15vw, 0.75rem);
+  --step--1: clamp(0.8rem, 0.76rem + 0.2vw, 0.9rem);
+  --step-0: clamp(0.95rem, 0.9rem + 0.25vw, 1.05rem);
+  --step-1: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+  --step-2: clamp(1.45rem, 1.25rem + 1vw, 2rem);
+  --step-3: clamp(1.9rem, 1.5rem + 1.9vw, 3rem);
+  --step-4: clamp(2.5rem, 1.7rem + 3.6vw, 4.5rem);
+  --step-5: clamp(3.2rem, 1.4rem + 8vw, 8rem);
+  --step-6: clamp(4rem, 0.5rem + 15vw, 14rem);
 
-  /* Accents */
-  --color-accent-primary: #00d4ff;   /* Electric Cyan */
-  --color-accent-secondary: #f59e0b; /* Amber Gold */
-  --color-accent-teal: #00c79a;      /* Emerald Teal */
+  /* --- Space ------------------------------------------------------------ */
+  --gutter: clamp(1.1rem, 4vw, 3.5rem);
+  --section-y: clamp(4.5rem, 9vw, 9rem);
+  --shell: 1320px;
 
-  /* Borders */
-  --color-border: rgba(0, 212, 255, 0.12);
-  --color-border-hover: rgba(0, 212, 255, 0.35);
+  /* --- Motion ----------------------------------------------------------- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur: 0.5s;
 
-  /* Gradients */
-  --gradient-accent: linear-gradient(135deg, #00d4ff 0%, #00c79a 50%, #00b386 100%);
-  --gradient-accent-alt: linear-gradient(135deg, #00d4ff 0%, #f59e0b 100%);
-  --gradient-bg: linear-gradient(135deg, #050d1a 0%, #0a1628 100%);
-  --gradient-glow-cyan: radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.12) 0%, transparent 50%);
-  --gradient-glow-amber: radial-gradient(circle at 80% 50%, rgba(245, 158, 11, 0.08) 0%, transparent 50%);
+  /* --- Radii (kept tight — this design is square by intent) ------------- */
+  --r-sm: 2px;
+  --r-md: 4px;
+  --r-pill: 999px;
+
+  --header-h: 68px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur: 0.001s;
+  }
 }

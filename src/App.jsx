@@ -1,25 +1,49 @@
-import './App.css'
-import About from './components/About'
-import Contact from './components/Contact'
-import Footer from './components/Footer'
-import Hero from './components/Hero'
-import Projects from './components/Projects'
-import Skills from './components/Skills'
-
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
+import React from "react";
+import Header from "./components/Header";
+import Hero from "./components/Hero";
+import About from "./components/About";
+import Projects from "./components/Projects";
+import Experience from "./components/Experience";
+import Skills from "./components/Skills";
+import Contact from "./components/Contact";
+import Footer from "./components/Footer";
+import ScrollProgress from "./components/ScrollProgress";
+import useReveal from "./hooks/useReveal";
+import "./App.css";
 
 function App() {
+  useReveal();
+
   return (
     <>
-    <Hero />
-    <About />
-    <Skills />
-    <Projects />
-    <Contact />
-    <Footer />
+      <a className="skip-link" href="#about">
+        Skip to content
+      </a>
+
+      {/* Page furniture: column rules + paper grain */}
+      <div className="grid-lines" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+        <span />
+      </div>
+      <div className="grain" aria-hidden="true" />
+      <ScrollProgress />
+
+      <div className="page-content">
+        <Header />
+        <main>
+          <Hero />
+          <About />
+          <Projects />
+          <Experience />
+          <Skills />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
     </>
-  )
+  );
 }
 
-export default App
+export default App;

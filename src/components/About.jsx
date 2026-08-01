@@ -1,69 +1,85 @@
 import React from "react";
-import { aboutData } from "../data/content";
-import '../css/About.css'
+import { FiAward } from "react-icons/fi";
+import SectionHead from "./SectionHead";
+import {
+  aboutData,
+  educationData,
+  profile,
+  sectionMeta,
+} from "../data/portfolioData";
+import "../css/About.css";
 
-const About = () => {
+const About = () => (
+  <section id="about" className="section about">
+    <div className="shell">
+      <SectionHead {...sectionMeta.about} />
 
-  const handleResumeDownload = () => {
-    const link = document.createElement('a')
-    link.href = aboutData.resumeUrl
-    link.download = aboutData.resumeFileName
-    link.target = '_blank'
-    link.rel = 'noopener noreferrer'
-    document.body.appendChild(link)
-    link.click()
-    document.body.removeChild(link)
-  }
+      {/* Opening statement */}
+      <p className="about__lede" data-reveal>
+        {profile.summary}
+      </p>
 
-  return (
-    <section id="about" className="about-section">
-      <div className="container about-container">
-        
-        {/* Left: Blob Animation */}
-        <div className="about-visual" data-aos="fade-right" data-aos-duration="800">
-          <div className="blob"></div>
-          <img src="/images/profile.jpg" alt="Profile Avatar" className="profile-avatar" />
+      <div className="about__grid">
+        {/* Narrative */}
+        <div className="about__body" data-reveal>
+          {aboutData.paragraphs.map((paragraph, i) => (
+            <p key={i} className={i === 0 ? "has-dropcap" : undefined}>
+              {paragraph}
+            </p>
+          ))}
         </div>
 
-        {/* Right: Text Content */}
-        <div className="about-content" data-aos="fade-left" data-aos-duration="800" data-aos-delay="100">
-          <h2 className="about-title">
-            {aboutData.title}
-          </h2>
-          <p className="about-description">
-            {aboutData.description}
+        {/* Education card */}
+        <aside className="edu" data-reveal style={{ "--reveal-delay": "120ms" }}>
+          <span className="edu__tag mono">Education</span>
+          <h3 className="edu__degree">{educationData.degree}</h3>
+          <p className="edu__institute">
+            {educationData.institute}
+            <span className="edu__sep">·</span>
+            {educationData.location}
           </p>
 
-          {/* Highlights */}
-          <div className="about-highlights">
-            <div className="highlight-item" data-aos="fade-up" data-aos-delay="150">
-              <div className="highlight-title">💡 Problem Solver</div>
-              <div className="highlight-text">Always looking for elegant solutions</div>
+          <dl className="edu__meta">
+            <div>
+              <dt className="mono">Years</dt>
+              <dd>
+                {educationData.from} — {educationData.to}
+              </dd>
             </div>
-            <div className="highlight-item" data-aos="fade-up" data-aos-delay="200">
-              <div className="highlight-title">🚀 Performance First</div>
-              <div className="highlight-text">Building fast and responsive apps</div>
+            <div>
+              <dt className="mono">Result</dt>
+              <dd>{educationData.score}</dd>
             </div>
-            <div className="highlight-item" data-aos="fade-up" data-aos-delay="250">
-              <div className="highlight-title">🎨 Design Focused</div>
-              <div className="highlight-text">Creating beautiful user experiences</div>
-            </div>
-            <div className="highlight-item" data-aos="fade-up" data-aos-delay="300">
-              <div className="highlight-title">📚 Continuous Learner</div>
-              <div className="highlight-text">Always updating my tech stack</div>
-            </div>
-          </div>
+          </dl>
 
-          <div className="about-cta">
-            <a href="#projects" className="about-button about-button-primary">View My Work</a>
-            <button onClick={handleResumeDownload} className="about-button about-button-secondary">
-              ⬇ Download Resume
-            </button>
-          </div>
-        </div>
+          <ul className="edu__awards">
+            {educationData.awards.map((award) => (
+              <li key={award}>
+                <FiAward aria-hidden="true" />
+                <span>{award}</span>
+              </li>
+            ))}
+          </ul>
+        </aside>
       </div>
-    </section>
-  );
-};
+
+      {/* Principles */}
+      <ul className="principles">
+        {aboutData.principles.map((principle, i) => (
+          <li
+            className="principle"
+            key={principle.no}
+            data-reveal
+            style={{ "--reveal-delay": `${i * 80}ms` }}
+          >
+            <span className="principle__no mono">{principle.no}</span>
+            <h3 className="principle__title">{principle.title}</h3>
+            <p className="principle__body">{principle.body}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+);
 
 export default About;

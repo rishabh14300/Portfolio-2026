@@ -1,161 +1,131 @@
-import React, { useRef, useState } from 'react'
-import { projectData } from '../data/projectData'
-import Slider from "react-slick";
-import '../css/Projects.css'
+import React from "react";
+import { FiArrowUpRight, FiGithub, FiLock } from "react-icons/fi";
+import SectionHead from "./SectionHead";
+import { projectData, sectionMeta } from "../data/portfolioData";
+import "../css/Projects.css";
 
-const Projects = () => {
-    const sliderRef = useRef(null);
-    const [currentSlide, setCurrentSlide] = useState(0);
-    const [isAtStart, setIsAtStart] = useState(true);
-    const [isAtEnd, setIsAtEnd] = useState(false);
+const hostOf = (url) => {
+  try {
+    return new URL(url).host.replace(/^www\./, "");
+  } catch {
+    return "";
+  }
+};
 
-    const settings = {
-        dots: false,
-        arrows: false,
-        infinite: false,
-        speed: 500,
-        slidesToShow: 3,
-        slidesToScroll: 1,
-        beforeChange: (oldIndex, newIndex) => {
-            setCurrentSlide(newIndex);
-            setIsAtStart(newIndex === 0);
-            setIsAtEnd(newIndex >= projectData.length - 3);
-        },
-        responsive: [
-            {
-                breakpoint: 1024,
-                settings: {
-                    slidesToShow: 2,
-                }
-            },
-            {
-                breakpoint: 640,
-                settings: {
-                    slidesToShow: 1,
-                }
-            }
-        ]
-    };
+const Projects = () => (
+  <section id="work" className="section work">
+    <div className="shell">
+      <SectionHead {...sectionMeta.work} />
 
-    const handlePrev = () => {
-        sliderRef.current?.slickPrev();
-    };
+      <div className="work__list">
+        {projectData.map((project, i) => {
+          const primaryUrl = project.links.live || project.links.github;
+          const label = primaryUrl ? hostOf(primaryUrl) : "Private client work";
 
-    const handleNext = () => {
-        sliderRef.current?.slickNext();
-    };
-
-    const progressPercentage = (currentSlide / Math.max(projectData.length - 3, 1)) * 100;
-
-    return (
-        <section id="projects" className="projects-section">
-            <div className="container projects-container">
-                <div className='projects-header' data-aos="fade-up">
-                    <h2 className="projects-title">Projects</h2>
-                    <p className="projects-subtitle">Explore my latest work and creations</p>
-                </div>
-                
-                {/* Slider Container */}
-                <div className='projects-wrapper' data-aos="fade-up" data-aos-delay="150">
-                    <Slider ref={sliderRef} {...settings}>
-                        {projectData.map((project, index) => {
-                            return (
-                                <div key={index} className='px-3'>
-                                    <div className='project-item'>
-                                        {/* Image Container */}
-                                        <div className='project-image-container'>
-                                            <img 
-                                                src={project.image} 
-                                                alt={project.heading} 
-                                                className='project-image'
-                                            />
-                                            <div className='project-overlay'></div>
-                                        </div>
-
-                                        {/* Content Container */}
-                                        <div className='project-info'>
-                                            <div>
-                                                <h3 className="project-heading">
-                                                    {project.heading}
-                                                </h3>
-                                                <p className="project-description">
-                                                    {project.description}
-                                                </p>
-                                            </div>
-
-                                            {/* Links */}
-                                            <div className="project-links">
-                                                <a 
-                                                    href={project.links.github} 
-                                                    target="_blank" 
-                                                    rel="noopener noreferrer" 
-                                                    className="project-link project-link-github"
-                                                >
-                                                    GitHub
-                                                </a>
-                                                <a 
-                                                    href={project.links.live} 
-                                                    target="_blank" 
-                                                    rel="noopener noreferrer" 
-                                                    className="project-link project-link-live"
-                                                >
-                                                    Live Demo
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            )
-                        })}
-                    </Slider>
+          return (
+            <article
+              className={`project${i % 2 ? " project--flip" : ""}`}
+              key={project.id}
+              style={{ "--proj": project.accent }}
+              data-reveal
+            >
+              {/* --- Visual plate --- */}
+              <div className="project__visual">
+                <div className="project__chrome">
+                  <span />
+                  <span />
+                  <span />
+                  <em className="mono">{label}</em>
                 </div>
 
-                {/* Progress Bar */}
-                <div className='progress-wrapper'>
-                    <div className='progress-bar-bg'>
-                        <div 
-                            className='progress-bar-fill'
-                            style={{ width: `${Math.min(progressPercentage, 100)}%` }}
-                        ></div>
-                    </div>
+                <div className="project__plate">
+                  <span className="project__plate-no">{project.no}</span>
+                  <h3 className="project__plate-title">{project.title}</h3>
+                  <div className="project__plate-stack">
+                    {project.stack.slice(0, 5).map((tech) => (
+                      <span key={tech}>{tech}</span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* --- Copy --- */}
+              <div className="project__body">
+                <div className="project__meta mono">
+                  <span className="project__kind">{project.kind}</span>
+                  <span className="project__dot">·</span>
+                  <span>{project.year}</span>
+                  <span
+                    className={`project__status project__status--${project.status.toLowerCase()}`}
+                  >
+                    {project.status}
+                  </span>
                 </div>
 
-                {/* Navigation Arrows - Left and Right */}
-                <div className='navigation-container'>
-                    <button
-                        onClick={handlePrev}
-                        disabled={isAtStart}
-                        className='nav-button'
-                        aria-label="Previous slide"
+                <h3 className="project__title">{project.title}</h3>
+                <p className="project__summary">{project.summary}</p>
+
+                <ul className="project__highlights">
+                  {project.highlights.map((highlight, h) => (
+                    <li key={h}>
+                      <span className="project__bullet mono">
+                        {String(h + 1).padStart(2, "0")}
+                      </span>
+                      <span>{highlight}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="project__stack">
+                  {project.stack.map((tech) => (
+                    <span className="tag" key={tech}>
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="project__role mono">
+                  <span>Role</span>
+                  <span>{project.role}</span>
+                </div>
+
+                <div className="project__links">
+                  {project.links.live && (
+                    <a
+                      className="btn btn--sm"
+                      href={project.links.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
-                        <svg fill='none' stroke='currentColor' viewBox='0 0 24 24'>
-                            <path strokeLinecap='round' strokeLinejoin='round' d='M15 19l-7-7 7-7' />
-                        </svg>
-                    </button>
-
-                    <div className='nav-spacer'></div>
-
-                    <button
-                        onClick={handleNext}
-                        disabled={isAtEnd}
-                        className='nav-button'
-                        aria-label="Next slide"
+                      <span>Visit live site</span>
+                      <FiArrowUpRight className="btn__arrow" />
+                    </a>
+                  )}
+                  {project.links.github && (
+                    <a
+                      className="btn btn--sm btn--ghost"
+                      href={project.links.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
-                        <svg fill='none' stroke='currentColor' viewBox='0 0 24 24'>
-                            <path strokeLinecap='round' strokeLinejoin='round' d='M9 5l7 7-7 7' />
-                        </svg>
-                    </button>
+                      <FiGithub />
+                      <span>Source</span>
+                    </a>
+                  )}
+                  {!project.links.live && !project.links.github && (
+                    <span className="project__private mono">
+                      <FiLock aria-hidden="true" />
+                      Client codebases — available on request
+                    </span>
+                  )}
                 </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+);
 
-                {/* Slide Counter */}
-                <div className='slide-counter'>
-                    <span className='slide-counter-current'>{currentSlide + 1}</span>
-                    <span className='slide-counter-separator'>/</span>
-                    <span>{Math.max(projectData.length, 1)}</span>
-                </div>
-            </div>
-        </section>
-    )
-}
-
-export default Projects
+export default Projects;

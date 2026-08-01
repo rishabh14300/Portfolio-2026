@@ -1,10 +1,51 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="paper">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>my-portfolio</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <title>Rishabh Bhadani — Full-Stack Engineer</title>
+    <meta
+      name="description"
+      content="Full-stack engineer with 2.5 years of production experience in React, Next.js and TypeScript. Builder of two live AI products on the Gemini API."
+    />
+    <meta name="author" content="Rishabh Bhadani" />
+    <meta name="theme-color" content="#f2eee6" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Rishabh Bhadani — Full-Stack Engineer" />
+    <meta
+      property="og:description"
+      content="React, Next.js and TypeScript in production. Two AI products designed, built and deployed solo."
+    />
+    <meta property="og:image" content="/images/portrait.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Apply the stored theme before first paint to avoid a flash -->
+    <script>
+      (function () {
+        // Scroll-reveal styles are scoped to .js so content stays visible
+        // if scripting is unavailable or the bundle fails to load.
+        document.documentElement.classList.add("js");
+        try {
+          var stored = localStorage.getItem("rb-theme");
+          var theme =
+            stored === "paper" || stored === "ink"
+              ? stored
+              : window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "ink"
+              : "paper";
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {
+          /* keep the default */
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

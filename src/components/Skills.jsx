@@ -1,54 +1,43 @@
-import React from 'react'
-import { skillsData } from '../data/skillsData'
-import '../css/Skills.css'
+import React from "react";
+import SectionHead from "./SectionHead";
+import { sectionMeta, skillGroups } from "../data/portfolioData";
+import "../css/Skills.css";
 
-const Skills = () => {
-  // Organize skills by category
-  const skillCategories = {
-    'Frontend': ['HTML', 'CSS', 'Tailwind CSS', 'Bootstrap', 'React.js', 'Next.js', 'Redux', 'TypeScript'],
-    'Backend': ['Node.js', 'Express.js', 'Java', 'MongoDB'],
-    'Tools': ['Shopify']
-  }
+const Skills = () => (
+  <section id="stack" className="section stack">
+    <div className="shell">
+      <SectionHead {...sectionMeta.stack} />
 
-  return (
-    <section id="skills" className="skills-section">
-      <div className="container skills-container">
-        <div className='skills-header' data-aos="fade-up">
-          <h2 className="skills-title">Skills & Technologies</h2>
-          <p className="skills-subtitle">Tools and technologies I work with</p>
-        </div>
-
-        {/* Skills Grid */}
-        <div className="skills-grid">
-          {skillsData.map((skill, index) => {
-            const IconComponent = skill.icon
-            return (
-              <div key={index} className="skill-item" data-aos="zoom-in" data-aos-delay={index * 50}>
-                <div className="skill-icon">
-                  <IconComponent size={40} color={skill.color} />
-                </div>
-                <p className="skill-name">{skill.name}</p>
-              </div>
-            )
-          })}
-        </div>
-
-        {/* Skills by Category Section */}
-        <div className='skills-categories'>
-          {Object.entries(skillCategories).map(([category, skills], catIndex) => (
-            <div key={category} className='skill-category' data-aos="fade-up" data-aos-delay={catIndex * 150}>
-              <h3 className='skill-category-title'>{category}</h3>
-              <div className='skill-category-list'>
-                {skills.map((skillName, index) => (
-                  <span key={index} className='skill-tag'>{skillName}</span>
-                ))}
-              </div>
+      <div className="stack__list">
+        {skillGroups.map((group, i) => (
+          <div
+            className="stack__row"
+            key={group.id}
+            data-reveal
+            style={{ "--reveal-delay": `${i * 70}ms` }}
+          >
+            <div className="stack__label">
+              <span className="stack__no mono">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 className="stack__name">{group.label}</h3>
+              <span className="stack__count mono">
+                {String(group.items.length).padStart(2, "0")} items
+              </span>
             </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
 
-export default Skills
+            <ul className="stack__items">
+              {group.items.map((item) => (
+                <li key={item}>
+                  <span className="stack__item">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+);
+
+export default Skills;

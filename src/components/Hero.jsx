@@ -1,56 +1,152 @@
-import React from 'react'
-import Header from './Header'
-import '../css/Hero.css'
+import React, { useEffect, useState } from "react";
+import { FiArrowDownRight, FiArrowUpRight } from "react-icons/fi";
+import Marquee from "./Marquee";
+import {
+  marqueeItems,
+  profile,
+  resumeData,
+  specSheet,
+  statsData,
+} from "../data/portfolioData";
+import "../css/Hero.css";
 
-const Hero = () => {
+/** Vertical flip through profile.rotatingRoles */
+const RoleRotator = ({ roles, interval = 2600 }) => {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    if (roles.length < 2) return;
+    const id = window.setInterval(
+      () => setIndex((i) => (i + 1) % roles.length),
+      interval
+    );
+    return () => window.clearInterval(id);
+  }, [roles.length, interval]);
+
   return (
-    <>
-      <Header />
-      <section id="home" className="hero-section">
-        {/* Floating Code Background */}
-        <div className="floating-code">
-{`if (developer.isPassionate) {
-   console.log("Hello World 👋");
-   developer.build("Amazing Web Experiences 💻");
-}`}
+    <span className="rotator" aria-live="polite">
+      {roles.map((role, i) => (
+        <span
+          key={role}
+          className={`rotator__item${i === index ? " is-current" : ""}`}
+          aria-hidden={i !== index}
+        >
+          {role}
+        </span>
+      ))}
+    </span>
+  );
+};
+
+const Hero = () => (
+  <section id="index" className="hero">
+    <div className="shell hero__inner">
+      {/* ---- Left: the statement ---- */}
+      <div className="hero__main">
+        <p className="hero__eyebrow" data-reveal="fade">
+          {profile.available && <span className="pulse-dot" />}
+          <span className="mono">{profile.availability}</span>
+          <span className="hero__eyebrow-sep">/</span>
+          <span className="mono">{profile.locationShort}</span>
+        </p>
+
+        <h1 className="hero__title">
+          <span className="hero__line" data-reveal="clip">
+            {profile.firstName}
+          </span>
+          <span
+            className="hero__line hero__line--outline"
+            data-reveal="clip"
+            style={{ "--reveal-delay": "140ms" }}
+          >
+            {profile.lastName}
+          </span>
+        </h1>
+
+        <div
+          className="hero__role"
+          data-reveal
+          style={{ "--reveal-delay": "260ms" }}
+        >
+          <span className="hero__role-bar" />
+          <RoleRotator roles={profile.rotatingRoles} />
         </div>
 
-        {/* Hero Content */}
-        <div className="hero-content">
-          <div className="hero-text" data-aos="fade-up" data-aos-duration="900">
-            <h1 className="hero-title">
-              Hi, I'm <span className="hero-title-accent">Rishabh</span> 👋
-            </h1>
+        <p className="hero__lede" data-reveal style={{ "--reveal-delay": "340ms" }}>
+          I build <em className="serif">AI-powered products</em> end to end —
+          React and Next.js on the front, Node and PostgreSQL underneath. Two
+          are live and running in production.
+        </p>
 
-            <h2 className="hero-subtitle" data-aos="fade-up" data-aos-delay="100">
-              A Frontend Developer crafting modern web interfaces with{" "}
-              <span className="hero-subtitle-accent">React</span> &{" "}
-              <span className="hero-subtitle-accent">Tailwind CSS</span>.
-            </h2>
+        <div
+          className="hero__cta"
+          data-reveal
+          style={{ "--reveal-delay": "420ms" }}
+        >
+          <a className="btn" href="#work">
+            <span>See the work</span>
+            <FiArrowUpRight className="btn__arrow" />
+          </a>
+          <a
+            className="btn btn--ghost"
+            href={resumeData.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            download={resumeData.fileName}
+          >
+            <span>Download résumé</span>
+            <FiArrowDownRight className="btn__arrow" />
+          </a>
+        </div>
+      </div>
 
-            <p className="hero-description" data-aos="fade-up" data-aos-delay="200">
-              I love transforming creative ideas into interactive, responsive experiences that users enjoy.
-            </p>
+      {/* ---- Right: the spec sheet ---- */}
+      <aside className="hero__aside" data-reveal style={{ "--reveal-delay": "200ms" }}>
+        <figure className="portrait">
+          <img
+            src={profile.avatar}
+            alt={`${profile.fullName}, ${profile.role}`}
+            width={profile.avatarWidth}
+            height={profile.avatarHeight}
+            fetchPriority="high"
+            decoding="async"
+          />
+          <figcaption className="mono">
+            Fig. 01 — {profile.firstName}, {profile.timezone}
+          </figcaption>
+        </figure>
 
-            <div className="hero-buttons" data-aos="fade-up" data-aos-delay="300">
-              <a
-                href="#projects"
-                className="hero-button hero-button-primary"
-              >
-                View Projects
-              </a>
-              <a
-                href="#contact"
-                className="hero-button hero-button-secondary"
-              >
-                Contact Me
-              </a>
+        <dl className="spec">
+          {specSheet.map((row) => (
+            <div className="spec__row" key={row.key}>
+              <dt className="mono">{row.key}</dt>
+              <dd>{row.value}</dd>
             </div>
-          </div>
-        </div>
-      </section>
-    </>
-  )
-}
+          ))}
+        </dl>
+      </aside>
+    </div>
 
-export default Hero
+    {/* ---- Stats ledger ---- */}
+    <div className="shell">
+      <ul className="stats" data-reveal="fade">
+        {statsData.map((stat) => (
+          <li className="stats__item" key={stat.label}>
+            <span className="stats__value">
+              {stat.value}
+              <span className="stats__suffix">{stat.suffix}</span>
+            </span>
+            <span className="stats__label mono">{stat.label}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    {/* ---- Ticker ---- */}
+    <div className="hero__ticker">
+      <Marquee items={marqueeItems} duration={46} />
+    </div>
+  </section>
+);
+
+export default Hero;

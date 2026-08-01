@@ -1,7 +1,8 @@
-/* App-level overrides - global CSS is imported via css/global.css */
+/* App-level shell. Design tokens live in css/variable.css, base in css/global.css. */
 
 #root {
-  max-width: unset;
+  width: 100%;
+  max-width: none;
   margin: 0;
   padding: 0;
   text-align: left;

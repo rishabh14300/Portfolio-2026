@@ -1,171 +1,255 @@
-import React, { useState } from 'react'
-import '../css/Contact.css'
+import React, { useState } from "react";
+import { FiArrowUpRight, FiCheck, FiCopy, FiSend } from "react-icons/fi";
+import SectionHead from "./SectionHead";
+import { contactData, sectionMeta, socials } from "../data/portfolioData";
+import "../css/Contact.css";
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const EMPTY = { name: "", email: "", subject: "", message: "" };
 
 const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    mobile: '',
-    email: '',
-    message: ''
-  })
+  const [form, setForm] = useState(EMPTY);
+  const [errors, setErrors] = useState({});
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+  const [copied, setCopied] = useState(false);
 
-  const [submitted, setSubmitted] = useState(false)
+  const update = (event) => {
+    const { name, value } = event.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+    setErrors((prev) => ({ ...prev, [name]: undefined }));
+  };
 
-  const handleChange = (e) => {
-    const { name, value } = e.target
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }))
-  }
+  const validate = () => {
+    const next = {};
+    if (!form.name.trim()) next.name = "Required";
+    if (!form.email.trim()) next.email = "Required";
+    else if (!EMAIL_RE.test(form.email)) next.email = "That doesn't look valid";
+    if (!form.message.trim()) next.message = "Required";
+    else if (form.message.trim().length < 12) next.message = "A little more detail?";
+    setErrors(next);
+    return Object.keys(next).length === 0;
+  };
 
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    
-    // Validate form
-    if (!formData.name || !formData.mobile || !formData.email || !formData.message) {
-      alert('Please fill in all fields')
-      return
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (!validate()) return;
+
+    setStatus("sending");
+
+    // With no backend configured, hand off to the visitor's mail client.
+    if (!contactData.formEndpoint) {
+      const subject = encodeURIComponent(
+        form.subject || `Portfolio enquiry from ${form.name}`
+      );
+      const body = encodeURIComponent(
+        `${form.message}\n\n— ${form.name}\n${form.email}`
+      );
+      window.location.href = `mailto:${contactData.email}?subject=${subject}&body=${body}`;
+      setStatus("sent");
+      setForm(EMPTY);
+      window.setTimeout(() => setStatus("idle"), 6000);
+      return;
     }
 
-    // Email validation
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-    if (!emailRegex.test(formData.email)) {
-      alert('Please enter a valid email')
-      return
+    try {
+      const response = await fetch(contactData.formEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(form),
+      });
+      if (!response.ok) throw new Error("Request failed");
+      setStatus("sent");
+      setForm(EMPTY);
+      window.setTimeout(() => setStatus("idle"), 6000);
+    } catch {
+      setStatus("error");
     }
+  };
 
-    // Mobile validation
-    const mobileRegex = /^[0-9]{10,}$/
-    if (!mobileRegex.test(formData.mobile.replace(/\D/g, ''))) {
-      alert('Please enter a valid mobile number (at least 10 digits)')
-      return
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(contactData.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      setCopied(false);
     }
-
-    // Here you would typically send data to a server
-    console.log('Form submitted:', formData)
-    
-    // Show success message
-    setSubmitted(true)
-    
-    // Reset form after 2 seconds
-    setTimeout(() => {
-      setFormData({ name: '', mobile: '', email: '', message: '' })
-      setSubmitted(false)
-    }, 2000)
-  }
+  };
 
   return (
-    <section id="contact" className="contact-section">
-      <div className="container contact-container">
-        <div className='contact-header' data-aos="fade-up">
-          <h2 className="contact-title">Get In Touch</h2>
-          <p className="contact-subtitle">Have a project in mind? Let's talk about it</p>
-        </div>
+    <section id="contact" className="section contact">
+      <div className="shell">
+        <SectionHead {...sectionMeta.contact} />
 
-        <div className="contact-content">
-          {/* Contact Info */}
-          <div className="contact-info" data-aos="fade-right" data-aos-delay="150">
-            <div className="info-item">
-              <div className="info-icon">📧</div>
-              <div className="info-text">
-                <h3>Email</h3>
-                <p>hello@rishabh.com</p>
-              </div>
+        <div className="contact__grid">
+          {/* --- Left: the invitation --- */}
+          <div className="contact__pitch">
+            <h3 className="contact__headline" data-reveal>
+              {contactData.heading.split("\n").map((line, i) => (
+                <span key={i} className={i === 1 ? "serif" : undefined}>
+                  {line}
+                </span>
+              ))}
+            </h3>
+
+            <p className="contact__blurb" data-reveal>
+              {contactData.blurb}
+            </p>
+
+            <div className="contact__email" data-reveal>
+              <a href={`mailto:${contactData.email}`} className="contact__email-link">
+                {contactData.email}
+              </a>
+              <button
+                type="button"
+                className="contact__copy"
+                onClick={copyEmail}
+                aria-label="Copy email address"
+              >
+                {copied ? <FiCheck /> : <FiCopy />}
+                <span className="mono">{copied ? "Copied" : "Copy"}</span>
+              </button>
             </div>
-            <div className="info-item">
-              <div className="info-icon">📱</div>
-              <div className="info-text">
-                <h3>Phone</h3>
-                <p>+91 (000) 000-0000</p>
+
+            <dl className="contact__details" data-reveal>
+              <div>
+                <dt className="mono">Phone</dt>
+                <dd>
+                  <a className="link-sweep" href={`tel:${contactData.phoneHref}`}>
+                    {contactData.phone}
+                  </a>
+                </dd>
               </div>
-            </div>
-            <div className="info-item">
-              <div className="info-icon">📍</div>
-              <div className="info-text">
-                <h3>Location</h3>
-                <p>Your City, Your State</p>
+              <div>
+                <dt className="mono">Based in</dt>
+                <dd>{contactData.location}</dd>
               </div>
-            </div>
+              <div>
+                <dt className="mono">Response</dt>
+                <dd>{contactData.responseTime}</dd>
+              </div>
+            </dl>
+
+            <ul className="contact__socials" data-reveal>
+              {socials
+                .filter((social) => social.id !== "email")
+                .map((social) => (
+                  <li key={social.id}>
+                    <a
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="contact__social"
+                    >
+                      <span className="contact__social-name">{social.name}</span>
+                      <span className="contact__social-handle mono">
+                        {social.handle}
+                      </span>
+                      <FiArrowUpRight className="contact__social-arrow" />
+                    </a>
+                  </li>
+                ))}
+            </ul>
           </div>
 
-          {/* Contact Form */}
-          <form className="contact-form" onSubmit={handleSubmit} data-aos="fade-left" data-aos-delay="250">
-            {submitted && (
-              <div className="success-message">
-                ✅ Thank you! I'll get back to you soon.
-              </div>
-            )}
+          {/* --- Right: the form --- */}
+          <form className="form" onSubmit={handleSubmit} noValidate data-reveal>
+            <div className="form__head">
+              <span className="mono">Send a message</span>
+              <span className="mono form__req">* required</span>
+            </div>
 
-            {/* Name Field */}
-            <div className="form-group">
-              <label htmlFor="name" className="form-label">Full Name</label>
+            <div className="form__row">
+              <label htmlFor="name" className="form__label mono">
+                Name *
+              </label>
               <input
-                type="text"
                 id="name"
                 name="name"
-                value={formData.name}
-                onChange={handleChange}
-                placeholder="John Doe"
-                className="form-input"
-                required
+                type="text"
+                value={form.name}
+                onChange={update}
+                placeholder="Who's writing?"
+                className={`form__input${errors.name ? " has-error" : ""}`}
+                autoComplete="name"
               />
+              {errors.name && <span className="form__error mono">{errors.name}</span>}
             </div>
 
-            {/* Mobile Field */}
-            <div className="form-group">
-              <label htmlFor="mobile" className="form-label">Mobile Number</label>
+            <div className="form__row">
+              <label htmlFor="email" className="form__label mono">
+                Email *
+              </label>
               <input
-                type="tel"
-                id="mobile"
-                name="mobile"
-                value={formData.mobile}
-                onChange={handleChange}
-                placeholder="+91 (000) 000-0000"
-                className="form-input"
-                required
-              />
-            </div>
-
-            {/* Email Field */}
-            <div className="form-group">
-              <label htmlFor="email" className="form-label">Email Address</label>
-              <input
-                type="email"
                 id="email"
                 name="email"
-                value={formData.email}
-                onChange={handleChange}
-                placeholder="your.email@example.com"
-                className="form-input"
-                required
+                type="email"
+                value={form.email}
+                onChange={update}
+                placeholder="you@company.com"
+                className={`form__input${errors.email ? " has-error" : ""}`}
+                autoComplete="email"
+              />
+              {errors.email && (
+                <span className="form__error mono">{errors.email}</span>
+              )}
+            </div>
+
+            <div className="form__row">
+              <label htmlFor="subject" className="form__label mono">
+                Subject
+              </label>
+              <input
+                id="subject"
+                name="subject"
+                type="text"
+                value={form.subject}
+                onChange={update}
+                placeholder="Role, project, or just hello"
+                className="form__input"
               />
             </div>
 
-            {/* Message Textarea */}
-            <div className="form-group">
-              <label htmlFor="message" className="form-label">Message</label>
+            <div className="form__row">
+              <label htmlFor="message" className="form__label mono">
+                Message *
+              </label>
               <textarea
                 id="message"
                 name="message"
-                value={formData.message}
-                onChange={handleChange}
-                placeholder="Tell me about your project..."
-                className="form-textarea"
                 rows="5"
-                required
-              ></textarea>
+                value={form.message}
+                onChange={update}
+                placeholder="Tell me what you're building…"
+                className={`form__input form__textarea${
+                  errors.message ? " has-error" : ""
+                }`}
+              />
+              {errors.message && (
+                <span className="form__error mono">{errors.message}</span>
+              )}
             </div>
 
-            {/* Submit Button */}
-            <button type="submit" className="submit-button">
-              Send Message
+            <button type="submit" className="btn form__submit" disabled={status === "sending"}>
+              <span>{status === "sending" ? "Sending…" : "Send message"}</span>
+              <FiSend className="btn__arrow" />
             </button>
+
+            {status === "sent" && (
+              <p className="form__note form__note--ok mono">
+                <FiCheck /> Thanks — your mail client should be open. I'll reply soon.
+              </p>
+            )}
+            {status === "error" && (
+              <p className="form__note form__note--bad mono">
+                Something broke. Email me directly at {contactData.email}.
+              </p>
+            )}
           </form>
         </div>
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default Contact
+export default Contact;
