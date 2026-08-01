@@ -86,7 +86,7 @@ const Contact = () => {
           <div className="contact__pitch">
             <h3 className="contact__headline" data-reveal>
               {contactData.heading.split("\n").map((line, i) => (
-                <span key={i} className={i === 1 ? "serif" : undefined}>
+                <span key={i} className={i === 1 ? "accent-em" : undefined}>
                   {line}
                 </span>
               ))}
@@ -107,13 +107,13 @@ const Contact = () => {
                 aria-label="Copy email address"
               >
                 {copied ? <FiCheck /> : <FiCopy />}
-                <span className="mono">{copied ? "Copied" : "Copy"}</span>
+                <span className="label">{copied ? "Copied" : "Copy"}</span>
               </button>
             </div>
 
             <dl className="contact__details" data-reveal>
               <div>
-                <dt className="mono">Phone</dt>
+                <dt className="label">Phone</dt>
                 <dd>
                   <a className="link-sweep" href={`tel:${contactData.phoneHref}`}>
                     {contactData.phone}
@@ -121,11 +121,11 @@ const Contact = () => {
                 </dd>
               </div>
               <div>
-                <dt className="mono">Based in</dt>
+                <dt className="label">Based in</dt>
                 <dd>{contactData.location}</dd>
               </div>
               <div>
-                <dt className="mono">Response</dt>
+                <dt className="label">Response</dt>
                 <dd>{contactData.responseTime}</dd>
               </div>
             </dl>
@@ -142,7 +142,7 @@ const Contact = () => {
                       className="contact__social"
                     >
                       <span className="contact__social-name">{social.name}</span>
-                      <span className="contact__social-handle mono">
+                      <span className="contact__social-handle label">
                         {social.handle}
                       </span>
                       <FiArrowUpRight className="contact__social-arrow" />
@@ -155,12 +155,12 @@ const Contact = () => {
           {/* --- Right: the form --- */}
           <form className="form" onSubmit={handleSubmit} noValidate data-reveal>
             <div className="form__head">
-              <span className="mono">Send a message</span>
-              <span className="mono form__req">* required</span>
+              <span className="label">Send a message</span>
+              <span className="label form__req">* required</span>
             </div>
 
             <div className="form__row">
-              <label htmlFor="name" className="form__label mono">
+              <label htmlFor="name" className="form__label label">
                 Name *
               </label>
               <input
@@ -173,11 +173,11 @@ const Contact = () => {
                 className={`form__input${errors.name ? " has-error" : ""}`}
                 autoComplete="name"
               />
-              {errors.name && <span className="form__error mono">{errors.name}</span>}
+              {errors.name && <span className="form__error label">{errors.name}</span>}
             </div>
 
             <div className="form__row">
-              <label htmlFor="email" className="form__label mono">
+              <label htmlFor="email" className="form__label label">
                 Email *
               </label>
               <input
@@ -191,12 +191,12 @@ const Contact = () => {
                 autoComplete="email"
               />
               {errors.email && (
-                <span className="form__error mono">{errors.email}</span>
+                <span className="form__error label">{errors.email}</span>
               )}
             </div>
 
             <div className="form__row">
-              <label htmlFor="subject" className="form__label mono">
+              <label htmlFor="subject" className="form__label label">
                 Subject
               </label>
               <input
@@ -211,7 +211,7 @@ const Contact = () => {
             </div>
 
             <div className="form__row">
-              <label htmlFor="message" className="form__label mono">
+              <label htmlFor="message" className="form__label label">
                 Message *
               </label>
               <textarea
@@ -226,7 +226,7 @@ const Contact = () => {
                 }`}
               />
               {errors.message && (
-                <span className="form__error mono">{errors.message}</span>
+                <span className="form__error label">{errors.message}</span>
               )}
             </div>
 
@@ -236,12 +236,12 @@ const Contact = () => {
             </button>
 
             {status === "sent" && (
-              <p className="form__note form__note--ok mono">
+              <p className="form__note form__note--ok label">
                 <FiCheck /> Thanks — your mail client should be open. I'll reply soon.
               </p>
             )}
             {status === "error" && (
-              <p className="form__note form__note--bad mono">
+              <p className="form__note form__note--bad label">
                 Something broke. Email me directly at {contactData.email}.
               </p>
             )}

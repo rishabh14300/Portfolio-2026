@@ -45,9 +45,9 @@ const Hero = () => (
       <div className="hero__main">
         <p className="hero__eyebrow" data-reveal="fade">
           {profile.available && <span className="pulse-dot" />}
-          <span className="mono">{profile.availability}</span>
+          <span className="label">{profile.availability}</span>
           <span className="hero__eyebrow-sep">/</span>
-          <span className="mono">{profile.locationShort}</span>
+          <span className="label">{profile.locationShort}</span>
         </p>
 
         <h1 className="hero__title">
@@ -73,7 +73,7 @@ const Hero = () => (
         </div>
 
         <p className="hero__lede" data-reveal style={{ "--reveal-delay": "340ms" }}>
-          I build <em className="serif">AI-powered products</em> end to end —
+          I build <em className="accent-em">AI-powered products</em> end to end —
           React and Next.js on the front, Node and PostgreSQL underneath. Two
           are live and running in production.
         </p>
@@ -111,7 +111,7 @@ const Hero = () => (
             fetchPriority="high"
             decoding="async"
           />
-          <figcaption className="mono">
+          <figcaption className="label">
             Fig. 01 — {profile.firstName}, {profile.timezone}
           </figcaption>
         </figure>
@@ -119,7 +119,7 @@ const Hero = () => (
         <dl className="spec">
           {specSheet.map((row) => (
             <div className="spec__row" key={row.key}>
-              <dt className="mono">{row.key}</dt>
+              <dt className="label">{row.key}</dt>
               <dd>{row.value}</dd>
             </div>
           ))}
@@ -136,7 +136,7 @@ const Hero = () => (
               {stat.value}
               <span className="stats__suffix">{stat.suffix}</span>
             </span>
-            <span className="stats__label mono">{stat.label}</span>
+            <span className="stats__label label">{stat.label}</span>
           </li>
         ))}
       </ul>

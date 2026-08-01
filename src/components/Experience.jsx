@@ -17,11 +17,11 @@ const Experience = () => (
             style={{ "--reveal-delay": `${i * 90}ms` }}
           >
             <div className="exp__when">
-              <span className="exp__dates mono">
+              <span className="exp__dates label">
                 {job.from} — {job.to}
               </span>
               {job.current && (
-                <span className="exp__now mono">
+                <span className="exp__now label">
                   <span className="pulse-dot" />
                   Current
                 </span>

@@ -15,7 +15,7 @@
   overflow: hidden;
 }
 
-.footer .mono {
+.footer .label {
   color: var(--f-muted);
 }
 
@@ -72,7 +72,7 @@
     color 0.3s var(--ease);
 }
 
-.footer__top-btn .mono {
+.footer__top-btn .label {
   font-size: 0.55rem;
 }
 
@@ -82,7 +82,7 @@
   transform: translateY(-3px);
 }
 
-.footer__top-btn:hover .mono {
+.footer__top-btn:hover .label {
   color: var(--accent);
 }
 
@@ -183,7 +183,7 @@
   border-top: 1px solid var(--f-rule);
 }
 
-.footer__bottom .mono {
+.footer__bottom .label {
   font-size: 0.55rem;
 }
 

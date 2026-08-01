@@ -24,7 +24,7 @@
   letter-spacing: -0.05em;
 }
 
-.contact__headline .serif {
+.contact__headline .accent-em {
   color: var(--accent);
   letter-spacing: -0.02em;
   padding-left: 0.06em;
@@ -45,7 +45,7 @@
   gap: 1rem;
   margin-top: clamp(1.6rem, 3vw, 2.4rem);
   padding-block: 1rem;
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
 }
 
@@ -81,7 +81,7 @@
   transition: border-color 0.3s var(--ease), color 0.3s var(--ease);
 }
 
-.contact__copy .mono {
+.contact__copy .label {
   font-size: 0.55rem;
 }
 
@@ -178,9 +178,9 @@
   gap: 1.1rem;
   padding: clamp(1.3rem, 3vw, 2.2rem);
   background: var(--paper-3);
-  border: 1px solid var(--ink);
-  border-radius: var(--r-sm);
-  box-shadow: var(--shadow-hard);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card);
 }
 
 .form__head {

@@ -29,7 +29,7 @@ const Footer = () => {
       <div className="shell">
         <div className="footer__top">
           <div className="footer__cta">
-            <span className="mono footer__eyebrow">Currently</span>
+            <span className="label footer__eyebrow">Currently</span>
             <p className="footer__status">
               {profile.availability} — {profile.locationShort}
             </p>
@@ -37,13 +37,13 @@ const Footer = () => {
 
           <button type="button" className="footer__top-btn" onClick={toTop}>
             <FiArrowUp />
-            <span className="mono">Back to top</span>
+            <span className="label">Back to top</span>
           </button>
         </div>
 
         <div className="footer__cols">
           <nav className="footer__nav" aria-label="Footer">
-            <span className="mono footer__eyebrow">Index</span>
+            <span className="label footer__eyebrow">Index</span>
             <ul>
               {navLinks.map((link) => (
                 <li key={link.id}>
@@ -56,7 +56,7 @@ const Footer = () => {
           </nav>
 
           <div className="footer__social">
-            <span className="mono footer__eyebrow">Elsewhere</span>
+            <span className="label footer__eyebrow">Elsewhere</span>
             <ul>
               {socials.map((social) => {
                 const Icon = ICONS[social.icon];
@@ -78,10 +78,10 @@ const Footer = () => {
           </div>
 
           <dl className="footer__colophon">
-            <span className="mono footer__eyebrow">Colophon</span>
+            <span className="label footer__eyebrow">Colophon</span>
             {footerData.colophon.map((row) => (
               <div key={row.key}>
-                <dt className="mono">{row.key}</dt>
+                <dt className="label">{row.key}</dt>
                 <dd>{row.value}</dd>
               </div>
             ))}
@@ -94,10 +94,10 @@ const Footer = () => {
         </div>
 
         <div className="footer__bottom">
-          <span className="mono">
+          <span className="label">
             © {footerData.year} {profile.fullName}
           </span>
-          <span className="mono footer__sign">{footerData.sign}</span>
+          <span className="label footer__sign">{footerData.sign}</span>
         </div>
       </div>
     </footer>

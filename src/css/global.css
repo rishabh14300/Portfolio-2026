@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap");
 @import "./variable.css";
 
 @tailwind base;
@@ -45,11 +45,10 @@ body {
   font-family: var(--font-body);
   font-size: var(--step-0);
   line-height: 1.65;
-  font-weight: 400;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.45s var(--ease), color 0.45s var(--ease);
+  transition: background-color 0.4s var(--ease), color 0.4s var(--ease);
 }
 
 #root {
@@ -89,7 +88,7 @@ button {
 }
 
 /* ==========================================================================
-   TYPOGRAPHY PRIMITIVES
+   TYPOGRAPHY
    ========================================================================== */
 
 h1,
@@ -101,27 +100,23 @@ h6 {
   font-family: var(--font-display);
   color: var(--ink);
   font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -0.03em;
-  font-variation-settings: "wdth" 100, "opsz" 42;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
 }
 
-/* Editorial italic serif — used for emphasis inside headings */
-.serif {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  text-transform: none;
-}
-
-/* Monospace metadata label */
-.mono {
-  font-family: var(--font-mono);
+/* Small tracked uppercase label — replaces the old monospace metadata style */
+.label {
+  font-family: var(--font-label);
   font-size: var(--step--2);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  font-weight: 500;
+  font-weight: 600;
+}
+
+/* Emphasised run inside a heading */
+.accent-em {
+  color: var(--accent);
+  font-weight: 700;
 }
 
 .ink-3 {
@@ -132,15 +127,10 @@ h6 {
   color: var(--accent);
 }
 
-/* Outlined display text — the site's signature move */
 .outline-text {
   color: transparent;
   -webkit-text-stroke: 1.5px var(--ink);
   paint-order: stroke fill;
-}
-
-[data-theme="ink"] .outline-text {
-  -webkit-text-stroke-width: 1.2px;
 }
 
 /* ==========================================================================
@@ -161,7 +151,6 @@ h6 {
 
 .section--band {
   background: var(--paper-2);
-  border-block: 1px solid var(--rule);
 }
 
 .rule {
@@ -170,36 +159,42 @@ h6 {
   border: 0;
 }
 
-/* --- Section header pattern ------------------------------------------- */
+/* --- Section header ----------------------------------------------------- */
 .section-head {
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: end;
   gap: clamp(0.9rem, 2vw, 2rem);
   padding-bottom: 1.1rem;
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
   margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
 }
 
 .section-head__index {
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
-  font-weight: 600;
-  color: var(--accent);
-  letter-spacing: 0.05em;
-  padding-bottom: 0.35em;
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-label);
+  font-size: var(--step--2);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent-ink);
+  background: var(--accent);
+  padding: 0.45em 0.9em;
+  border-radius: var(--r-pill);
+  margin-bottom: 0.3em;
 }
 
 .section-head__title {
   font-size: var(--step-3);
-  letter-spacing: -0.045em;
+  letter-spacing: -0.03em;
 }
 
 .section-head__note {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: var(--step--2);
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  font-weight: 600;
   color: var(--ink-3);
   text-align: right;
   padding-bottom: 0.55em;
@@ -221,47 +216,31 @@ h6 {
 }
 
 /* ==========================================================================
-   PAGE FURNITURE — grid lines, grain, scroll progress
+   PAGE FURNITURE
    ========================================================================== */
 
-.grid-lines {
+/* Soft brand glow behind the top of the page, in place of the old grain +
+   column rules. Purely decorative. */
+.page-glow {
   position: fixed;
-  inset: 0;
+  top: -30vh;
+  left: 50%;
+  width: min(1200px, 130vw);
+  height: 90vh;
+  transform: translateX(-50%);
   z-index: 0;
   pointer-events: none;
-  max-width: var(--shell);
-  margin-inline: auto;
-  padding-inline: var(--gutter);
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-}
-
-.grid-lines span {
-  border-left: 1px solid var(--rule-faint);
-}
-
-.grid-lines span:last-child {
-  border-right: 1px solid var(--rule-faint);
-}
-
-@media (max-width: 720px) {
-  .grid-lines {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-.grain {
-  position: fixed;
-  inset: -50%;
-  z-index: 1;
-  pointer-events: none;
-  opacity: var(--grain-opacity);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
-  mix-blend-mode: multiply;
-}
-
-[data-theme="ink"] .grain {
-  mix-blend-mode: screen;
+  background: radial-gradient(
+      ellipse 55% 50% at 30% 40%,
+      color-mix(in srgb, var(--accent-vivid) 16%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 45% 45% at 75% 30%,
+      color-mix(in srgb, var(--accent-vivid) 10%, transparent),
+      transparent 70%
+    );
+  filter: blur(20px);
 }
 
 .page-content {
@@ -273,66 +252,52 @@ h6 {
   position: fixed;
   top: 0;
   left: 0;
-  height: 2px;
-  background: var(--accent);
+  height: 3px;
+  background: var(--accent-vivid);
   z-index: 200;
   transform-origin: left;
   will-change: transform;
 }
 
 /* ==========================================================================
-   COMPONENTS — buttons, tags, links
+   COMPONENTS
    ========================================================================== */
 
 .btn {
   --btn-bg: var(--ink);
-  --btn-fg: var(--paper);
+  --btn-fg: var(--paper-3);
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.6em;
-  padding: 0.95em 1.6em;
-  font-family: var(--font-mono);
+  padding: 1em 1.7em;
+  font-family: var(--font-label);
   font-size: var(--step--2);
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   background: var(--btn-bg);
   color: var(--btn-fg);
-  border: 1px solid var(--ink);
-  border-radius: var(--r-sm);
-  overflow: hidden;
-  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease),
-    color 0.35s var(--ease), background-color 0.35s var(--ease);
+  border: 1px solid transparent;
+  border-radius: var(--r-pill);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease),
+    background-color 0.3s var(--ease), color 0.3s var(--ease),
+    border-color 0.3s var(--ease);
   white-space: nowrap;
-}
-
-.btn::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--accent);
-  transform: translateY(101%);
-  transition: transform 0.4s var(--ease);
-  z-index: -1;
-}
-
-.btn > * {
-  position: relative;
-  z-index: 1;
 }
 
 .btn:hover {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--accent-ink);
-  transform: translate(-2px, -2px);
-  box-shadow: 4px 4px 0 var(--ink);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-btn);
 }
 
 .btn--ghost {
   --btn-bg: transparent;
   --btn-fg: var(--ink);
+  border-color: var(--rule-strong);
 }
 
 .btn--ghost:hover {
@@ -340,7 +305,7 @@ h6 {
 }
 
 .btn__arrow {
-  transition: transform 0.35s var(--ease);
+  transition: transform 0.3s var(--ease);
 }
 
 .btn:hover .btn__arrow {
@@ -351,13 +316,14 @@ h6 {
 .tag {
   display: inline-flex;
   align-items: center;
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: var(--step--2);
-  letter-spacing: 0.04em;
+  font-weight: 500;
+  letter-spacing: 0.02em;
   color: var(--ink-2);
-  padding: 0.4em 0.75em;
+  padding: 0.45em 0.85em;
   border: 1px solid var(--rule);
-  border-radius: var(--r-sm);
+  border-radius: var(--r-pill);
   background: var(--paper-3);
   transition: border-color 0.25s var(--ease), color 0.25s var(--ease),
     transform 0.25s var(--ease), background-color 0.25s var(--ease);
@@ -366,6 +332,7 @@ h6 {
 .tag:hover {
   color: var(--accent);
   border-color: var(--accent-line);
+  background: var(--accent-soft);
   transform: translateY(-2px);
 }
 
@@ -377,13 +344,13 @@ h6 {
   background-image: linear-gradient(var(--accent), var(--accent));
   background-repeat: no-repeat;
   background-position: 0 100%;
-  background-size: 0% 1px;
+  background-size: 0% 1.5px;
   transition: background-size 0.4s var(--ease), color 0.3s var(--ease);
   padding-bottom: 1px;
 }
 
 .link-sweep:hover {
-  background-size: 100% 1px;
+  background-size: 100% 1.5px;
   color: var(--accent);
 }
 
@@ -426,14 +393,7 @@ h6 {
   display: flex;
   overflow: hidden;
   user-select: none;
-  gap: 0;
-  mask-image: linear-gradient(
-    90deg,
-    transparent,
-    #000 6%,
-    #000 94%,
-    transparent
-  );
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
   -webkit-mask-image: linear-gradient(
     90deg,
     transparent,
@@ -466,17 +426,17 @@ h6 {
   align-items: center;
   gap: clamp(1.5rem, 3vw, 3rem);
   font-family: var(--font-display);
-  font-size: clamp(1.1rem, 2.4vw, 1.9rem);
-  font-weight: 500;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.05rem, 2.2vw, 1.7rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
   color: var(--ink);
   white-space: nowrap;
 }
 
 .marquee__sep {
   font-family: var(--font-body);
-  font-size: 0.55em;
-  color: var(--accent);
+  font-size: 0.5em;
+  color: var(--accent-vivid);
   transform: translateY(-0.15em);
 }
 
@@ -490,7 +450,7 @@ h6 {
 }
 
 /* ==========================================================================
-   REVEAL ANIMATIONS (driven by useReveal hook -> .is-in)
+   REVEAL (driven by useReveal -> .is-in)
    ========================================================================== */
 
 .js [data-reveal] {
@@ -545,10 +505,11 @@ h6 {
   left: 1rem;
   top: -100px;
   z-index: 500;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--accent);
+  color: #fff;
   padding: 0.7rem 1.1rem;
-  font-family: var(--font-mono);
+  border-radius: var(--r-sm);
+  font-family: var(--font-label);
   font-size: var(--step--2);
   transition: top 0.25s var(--ease);
 }
@@ -557,7 +518,6 @@ h6 {
   top: 1rem;
 }
 
-/* Thin scrollbar */
 * {
   scrollbar-width: thin;
   scrollbar-color: var(--ink-4) transparent;

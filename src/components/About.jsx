@@ -31,7 +31,7 @@ const About = () => (
 
         {/* Education card */}
         <aside className="edu" data-reveal style={{ "--reveal-delay": "120ms" }}>
-          <span className="edu__tag mono">Education</span>
+          <span className="edu__tag label">Education</span>
           <h3 className="edu__degree">{educationData.degree}</h3>
           <p className="edu__institute">
             {educationData.institute}
@@ -41,13 +41,13 @@ const About = () => (
 
           <dl className="edu__meta">
             <div>
-              <dt className="mono">Years</dt>
+              <dt className="label">Years</dt>
               <dd>
                 {educationData.from} — {educationData.to}
               </dd>
             </div>
             <div>
-              <dt className="mono">Result</dt>
+              <dt className="label">Result</dt>
               <dd>{educationData.score}</dd>
             </div>
           </dl>
@@ -72,7 +72,7 @@ const About = () => (
             data-reveal
             style={{ "--reveal-delay": `${i * 80}ms` }}
           >
-            <span className="principle__no mono">{principle.no}</span>
+            <span className="principle__no label">{principle.no}</span>
             <h3 className="principle__title">{principle.title}</h3>
             <p className="principle__body">{principle.body}</p>
           </li>

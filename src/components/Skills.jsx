@@ -17,11 +17,11 @@ const Skills = () => (
             style={{ "--reveal-delay": `${i * 70}ms` }}
           >
             <div className="stack__label">
-              <span className="stack__no mono">
+              <span className="stack__no label">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <h3 className="stack__name">{group.label}</h3>
-              <span className="stack__count mono">
+              <span className="stack__count label">
                 {String(group.items.length).padStart(2, "0")} items
               </span>
             </div>

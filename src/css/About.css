@@ -54,15 +54,17 @@
   position: relative;
   padding: clamp(1.4rem, 3vw, 2rem);
   background: var(--paper-3);
-  border: 1px solid var(--ink);
-  border-radius: var(--r-sm);
-  box-shadow: var(--shadow-hard);
-  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease),
+    border-color 0.4s var(--ease);
 }
 
 .edu:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: 9px 9px 0 var(--accent);
+  transform: translateY(-5px);
+  border-color: var(--accent-line);
+  box-shadow: var(--shadow-raised);
 }
 
 .edu__tag {

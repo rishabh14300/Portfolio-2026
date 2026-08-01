@@ -35,7 +35,7 @@ const Projects = () => (
                   <span />
                   <span />
                   <span />
-                  <em className="mono">{label}</em>
+                  <em className="label">{label}</em>
                 </div>
 
                 <div className="project__plate">
@@ -51,7 +51,7 @@ const Projects = () => (
 
               {/* --- Copy --- */}
               <div className="project__body">
-                <div className="project__meta mono">
+                <div className="project__meta label">
                   <span className="project__kind">{project.kind}</span>
                   <span className="project__dot">·</span>
                   <span>{project.year}</span>
@@ -68,7 +68,7 @@ const Projects = () => (
                 <ul className="project__highlights">
                   {project.highlights.map((highlight, h) => (
                     <li key={h}>
-                      <span className="project__bullet mono">
+                      <span className="project__bullet label">
                         {String(h + 1).padStart(2, "0")}
                       </span>
                       <span>{highlight}</span>
@@ -84,7 +84,7 @@ const Projects = () => (
                   ))}
                 </div>
 
-                <div className="project__role mono">
+                <div className="project__role label">
                   <span>Role</span>
                   <span>{project.role}</span>
                 </div>
@@ -113,7 +113,7 @@ const Projects = () => (
                     </a>
                   )}
                   {!project.links.live && !project.links.github && (
-                    <span className="project__private mono">
+                    <span className="project__private label">
                       <FiLock aria-hidden="true" />
                       Client codebases — available on request
                     </span>

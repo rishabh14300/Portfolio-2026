@@ -96,8 +96,9 @@ export const resumeData = {
  * 03 — NAVIGATION
  * ------------------------------------------------------------------------ */
 export const navLinks = [
-  { id: "index", label: "Index", href: "#index" },
+  { id: "index", label: "Home", href: "#index" },
   { id: "about", label: "About", href: "#about" },
+  { id: "services", label: "Services", href: "#services" },
   { id: "work", label: "Work", href: "#work" },
   { id: "experience", label: "Experience", href: "#experience" },
   { id: "stack", label: "Stack", href: "#stack" },
@@ -179,6 +180,44 @@ export const aboutData = {
 };
 
 /* ---------------------------------------------------------------------------
+ * 05b — SERVICES — what I actually get hired to do
+ * ------------------------------------------------------------------------ */
+export const servicesData = [
+  {
+    id: "ai-products",
+    no: "01",
+    icon: "cpu",
+    title: "AI-Powered Products",
+    body: "End-to-end features on the Gemini API — prompt design, structured output, and the API layer behind it. Two live products built this way, start to finish, alone.",
+    points: ["Gemini API integration", "Auth, storage & deployment", "Prompt + response design"],
+  },
+  {
+    id: "frontend",
+    no: "02",
+    icon: "layout",
+    title: "Production Frontends",
+    body: "React and Next.js applications built to survive real traffic — typed components, sensible state, and a system that keeps a whole team consistent.",
+    points: ["React · Next.js · TypeScript", "Reusable component systems", "Redux Toolkit state"],
+  },
+  {
+    id: "performance",
+    no: "03",
+    icon: "zap",
+    title: "Performance & SEO",
+    body: "The work that shows up in the numbers. Code splitting, lazy loading and rendering strategy — 30%+ faster across 20+ production applications.",
+    points: ["Code splitting & lazy loading", "SSR / SSG / ISR strategy", "Core Web Vitals & SEO"],
+  },
+  {
+    id: "apis",
+    no: "04",
+    icon: "database",
+    title: "APIs & Data",
+    body: "The layer underneath. Express and Spring Boot services, PostgreSQL schemas, JWT authentication, and the pipeline that ships them to production.",
+    points: ["Express · Node · Spring Boot", "PostgreSQL · MongoDB", "REST, GraphQL & JWT"],
+  },
+];
+
+/* ---------------------------------------------------------------------------
  * 06 — PROJECTS
  * ------------------------------------------------------------------------ */
 export const projectData = [
@@ -212,7 +251,7 @@ export const projectData = [
       live: "https://ai-job-apply-phi.vercel.app",
       github: "",
     },
-    accent: "#E0431E",
+    accent: "#1a2ed6",
   },
   {
     id: "launchforge-ai",
@@ -235,7 +274,7 @@ export const projectData = [
       live: "",
       github: "https://github.com/rishabh14300/Launch-Forge",
     },
-    accent: "#1F6F5C",
+    accent: "#0b5f57",
   },
   {
     id: "digiwhiz-production",
@@ -255,7 +294,7 @@ export const projectData = [
     ],
     stack: ["React.js", "Next.js", "TypeScript", "SCSS", "GraphQL", "Redux Toolkit"],
     links: { live: "", github: "" },
-    accent: "#3D5A98",
+    accent: "#b4451f",
   },
 ];
 
@@ -407,8 +446,9 @@ export const footerData = {
  * ------------------------------------------------------------------------ */
 export const sectionMeta = {
   about: { index: "01", title: "About", note: "Background & principles" },
-  work: { index: "02", title: "Selected Work", note: "Two AI products, shipped solo" },
-  experience: { index: "03", title: "Experience", note: "Where the hours went" },
-  stack: { index: "04", title: "The Stack", note: "Tools I reach for" },
-  contact: { index: "05", title: "Contact", note: "Say hello" },
+  services: { index: "02", title: "What I Build", note: "Where I add the most value" },
+  work: { index: "03", title: "Selected Work", note: "Two AI products, shipped solo" },
+  experience: { index: "04", title: "Experience", note: "Where the hours went" },
+  stack: { index: "05", title: "The Stack", note: "Tools I reach for" },
+  contact: { index: "06", title: "Contact", note: "Say hello" },
 };

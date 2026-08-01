@@ -43,7 +43,7 @@ const Header = () => {
             <span className="brand__mark">{profile.initials}</span>
             <span className="brand__text">
               <span className="brand__name">{profile.fullName}</span>
-              <span className="brand__role mono">{profile.role}</span>
+              <span className="brand__role label">{profile.role}</span>
             </span>
           </a>
 
@@ -114,7 +114,7 @@ const Header = () => {
             {navLinks.map((link, i) => (
               <li key={link.id} style={{ "--i": i }}>
                 <a href={link.href} onClick={() => setMenuOpen(false)}>
-                  <span className="nav-sheet__num mono">
+                  <span className="nav-sheet__num label">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <span className="nav-sheet__label">{link.label}</span>
@@ -123,8 +123,8 @@ const Header = () => {
             ))}
           </ul>
           <div className="nav-sheet__foot">
-            <span className="mono">{profile.locationShort}</span>
-            <span className="mono">{profile.availability}</span>
+            <span className="label">{profile.locationShort}</span>
+            <span className="label">{profile.availability}</span>
           </div>
         </nav>
       </div>

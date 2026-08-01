@@ -36,17 +36,20 @@
 
 /* --- Visual plate -------------------------------------------------------- */
 .project__visual {
-  border: 1px solid var(--ink);
-  border-radius: var(--r-sm);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
   overflow: hidden;
   background: var(--paper-3);
-  box-shadow: var(--shadow-hard);
-  transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease),
+    border-color 0.5s var(--ease);
 }
 
 .project:hover .project__visual {
-  transform: translate(-4px, -4px);
-  box-shadow: 10px 10px 0 var(--proj, var(--accent));
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--proj) 35%, transparent);
+  box-shadow: 0 2px 6px rgba(17, 18, 25, 0.05),
+    0 30px 64px -28px color-mix(in srgb, var(--proj) 60%, transparent);
 }
 
 .project__chrome {
@@ -136,7 +139,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem 0.5rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 0.58rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
